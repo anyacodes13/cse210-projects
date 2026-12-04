@@ -2,11 +2,10 @@
 
 public class Video
 {
-    public string _title;
-    public string _author;
-    public int _length;
-
-    public List<Comment> _comments;
+    private string _title;
+    private string _author;
+    private int _length;
+    private List<Comment> _comments;
 
     public Video(string title, string author, int length)
     {
@@ -14,6 +13,27 @@ public class Video
         _author = author;
         _length = length;
         _comments = new List<Comment>();
+    }
+
+    public int Length
+    {
+        get => _length;
+        set => _length = value;
+    }
+
+    public string Title
+    {
+        get => _title;
+    }
+
+    public string Author
+    {
+        get => _author;
+    }
+
+    public List<Comment> Comments
+    {
+        get => _comments;
     }
 
     public void AddComment(Comment comment)

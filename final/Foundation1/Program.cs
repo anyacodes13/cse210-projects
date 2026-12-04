@@ -43,13 +43,13 @@ public class Program
         
         foreach (Video video in videos)
         {
-            Console.WriteLine($"Title: {video._title}");
-            Console.WriteLine($"Author: {video._author}");
-            Console.WriteLine($"Length: {video._length} seconds");
+            Console.WriteLine($"Title: {video.Title}");
+            Console.WriteLine($"Author: {video.Author}");
+            Console.WriteLine($"Length: {video.Length} seconds");
             Console.WriteLine($"Number of comments: {video.GetCommentCount()}");
             Console.WriteLine("Comments:");
 
-            foreach (Comment comment in video._comments)
+            foreach (Comment comment in video.Comments)
             {
                 Console.WriteLine($"- {comment.Username}: {comment.Text}");
             }
