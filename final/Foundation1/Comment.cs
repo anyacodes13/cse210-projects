@@ -14,11 +14,12 @@ public class Comment
 
     public string Username
     {
-        get => return _username;
+        get { return _username; }
     }
+
 
     public string Text
     {
-        get => return _text; 
+        get { return _text; }
     }
 }
