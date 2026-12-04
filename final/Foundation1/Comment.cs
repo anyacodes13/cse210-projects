@@ -12,15 +12,13 @@ public class Comment
         _text = text;
     }
 
-    // Allows other classes to read the username.
     public string Username
     {
-        get { return _username; }
+        get => return _username;
     }
 
-    // Allows other classes to read the comment text.
     public string Text
     {
-        get { return _text; }
+        get => return _text; 
     }
 }
