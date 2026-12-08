@@ -5,6 +5,13 @@ public class Customer
 
     public Customer(string name, Address address)
     {
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            throw new ArgumentException("Customer name cannot be empty.", nameof(name));
+        }
+
+        ArgumentNullException.ThrowIfNull(address);
+
         _name = name;
         _address = address;
     }

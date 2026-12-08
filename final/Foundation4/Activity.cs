@@ -4,6 +4,16 @@ public class Activity
     private double _lengthMinutes;
     public Activity(string date, double lengthMinutes)
     {
+        if (string.IsNullOrWhiteSpace(date))
+        {
+            throw new ArgumentException("Activity date cannot be empty.", nameof(date));
+        }
+
+        if (lengthMinutes < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(lengthMinutes), "Activity length cannot be negative.");
+        }
+
         _date = date;
         _lengthMinutes = lengthMinutes;
     }

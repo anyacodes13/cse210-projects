@@ -10,6 +10,28 @@ public class Event
 
     public Event(string title, string description, string date, string time, Address address)
     {
+        if (string.IsNullOrWhiteSpace(title))
+        {
+            throw new ArgumentException("Event title cannot be empty.", nameof(title));
+        }
+
+        if (string.IsNullOrWhiteSpace(description))
+        {
+            throw new ArgumentException("Event description cannot be empty.", nameof(description));
+        }
+
+        if (string.IsNullOrWhiteSpace(date))
+        {
+            throw new ArgumentException("Event date cannot be empty.", nameof(date));
+        }
+
+        if (string.IsNullOrWhiteSpace(time))
+        {
+            throw new ArgumentException("Event time cannot be empty.", nameof(time));
+        }
+
+        ArgumentNullException.ThrowIfNull(address);
+
         _title = title;
         _description = description;
         _date = date;
@@ -20,31 +42,67 @@ public class Event
     public string Title
     {
         get { return _title; }
-        set { _title = value; }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                throw new ArgumentException("Event title cannot be empty.", nameof(value));
+            }
+
+            _title = value;
+        }
     }
 
     public string Description
     {
         get { return _description; }
-        set { _description = value; }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                throw new ArgumentException("Event description cannot be empty.", nameof(value));
+            }
+
+            _description = value;
+        }
     }
 
     public string Date
     {
         get { return _date; }
-        set { _date = value; }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                throw new ArgumentException("Event date cannot be empty.", nameof(value));
+            }
+
+            _date = value;
+        }
     }
 
     public string Time
     {
         get { return _time; }
-        set { _time = value; }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                throw new ArgumentException("Event time cannot be empty.", nameof(value));
+            }
+
+            _time = value;
+        }
     }
 
     public Address Address
     {
         get { return _address; }
-        set { _address = value; }
+        set
+        {
+            ArgumentNullException.ThrowIfNull(value);
+            _address = value;
+        }
     }
 
     public virtual string GetStandardDetails()

@@ -11,6 +11,21 @@ public class Product
         decimal pricePerUnit,
         int quantity)
     {
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            throw new ArgumentException("Product name cannot be empty.", nameof(name));
+        }
+
+        if (pricePerUnit < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(pricePerUnit), "Product price cannot be negative.");
+        }
+
+        if (quantity < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(quantity), "Product quantity cannot be negative.");
+        }
+
         _name = name;
         _productId = productId;
         _pricePerUnit = pricePerUnit;

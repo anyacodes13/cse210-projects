@@ -9,6 +9,21 @@ public class Video
 
     public Video(string title, string author, int length)
     {
+        if (string.IsNullOrWhiteSpace(title))
+        {
+            throw new ArgumentException("Video title cannot be empty.", nameof(title));
+        }
+
+        if (string.IsNullOrWhiteSpace(author))
+        {
+            throw new ArgumentException("Video author cannot be empty.", nameof(author));
+        }
+
+        if (length < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(length), "Video length cannot be negative.");
+        }
+
         _title = title;
         _author = author;
         _length = length;
@@ -18,7 +33,15 @@ public class Video
     public int Length
     {
         get => _length;
-        set => _length = value;
+        set
+        {
+            if (value < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(value), "Video length cannot be negative.");
+            }
+
+            _length = value;
+        }
     }
 
     public string Title

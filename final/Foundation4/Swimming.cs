@@ -5,6 +5,11 @@ public class Swimming : Activity
     public Swimming(string date, double lengthMinutes, int laps)
         : base(date, lengthMinutes)
     {
+        if (laps < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(laps), "Swimming laps cannot be negative.");
+        }
+
         _laps = laps;
     }
 
@@ -15,11 +20,21 @@ public class Swimming : Activity
 
     public override double GetSpeed()
     {
+        if (LengthMinutes == 0)
+        {
+            return 0;
+        }
+
         return (GetDistance() / LengthMinutes) * 60;
     }
 
     public override double GetPace()
     {
+        if (GetDistance() == 0)
+        {
+            return 0;
+        }
+
         return LengthMinutes / GetDistance();
     }
 }

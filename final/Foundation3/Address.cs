@@ -7,6 +7,26 @@ public class Address
 
     public Address(string streetAddress, string city, string stateOrProvince, string country)
     {
+        if (string.IsNullOrWhiteSpace(streetAddress))
+        {
+            throw new ArgumentException("Street address cannot be empty.", nameof(streetAddress));
+        }
+
+        if (string.IsNullOrWhiteSpace(city))
+        {
+            throw new ArgumentException("City cannot be empty.", nameof(city));
+        }
+
+        if (string.IsNullOrWhiteSpace(stateOrProvince))
+        {
+            throw new ArgumentException("State or province cannot be empty.", nameof(stateOrProvince));
+        }
+
+        if (string.IsNullOrWhiteSpace(country))
+        {
+            throw new ArgumentException("Country cannot be empty.", nameof(country));
+        }
+
         _streetAddress = streetAddress;
         _city = city;
         _stateOrProvince = stateOrProvince;
@@ -16,25 +36,57 @@ public class Address
     public string StreetAddress
     {
         get { return _streetAddress; }
-        set { _streetAddress = value; }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                throw new ArgumentException("Street address cannot be empty.", nameof(value));
+            }
+
+            _streetAddress = value;
+        }
     }
 
     public string City
     {
         get { return _city; }
-        set { _city = value; }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                throw new ArgumentException("City cannot be empty.", nameof(value));
+            }
+
+            _city = value;
+        }
     }
 
     public string StateOrProvince
     {
         get { return _stateOrProvince; }
-        set { _stateOrProvince = value; }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                throw new ArgumentException("State or province cannot be empty.", nameof(value));
+            }
+
+            _stateOrProvince = value;
+        }
     }
 
     public string Country
     {
         get { return _country; }
-        set { _country = value; }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                throw new ArgumentException("Country cannot be empty.", nameof(value));
+            }
+
+            _country = value;
+        }
     }
 
     public string GetFullAddress()
